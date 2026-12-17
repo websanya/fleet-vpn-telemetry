@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleet-vpn-telemetry"
+version = "0.1.0"
+description = "Unified per-client telemetry collector for WireGuard, AmneziaWG, Xray/VLESS and TrustTunnel VPN gateways"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Alexander Goncharov" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://websanya.github.io/fleet-vpn-telemetry/"
+Repository = "https://github.com/websanya/fleet-vpn-telemetry"
+Issues = "https://github.com/websanya/fleet-vpn-telemetry/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.9", "mypy>=1.14", "bandit>=1.8"]
+
+[project.scripts]
+fleet-vpn-telemetry = "fleet_vpn_telemetry.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleet_vpn_telemetry"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build-site.py" = ["RUF001", "E501"]
+
+[tool.mypy]
+strict = true
+exclude = "(^|/)tests/"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

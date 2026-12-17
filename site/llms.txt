@@ -1,0 +1,25 @@
+# fleet-vpn-telemetry
+
+> Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel.
+
+## Canonical pages
+
+- English overview: https://websanya.github.io/fleet-vpn-telemetry/
+- Russian overview: https://websanya.github.io/fleet-vpn-telemetry/ru/
+- Markdown (EN): https://websanya.github.io/fleet-vpn-telemetry/index.md
+- Markdown (RU): https://websanya.github.io/fleet-vpn-telemetry/ru/index.md
+- Source repository: https://github.com/websanya/fleet-vpn-telemetry
+- Project hub: https://websanya.github.io/
+
+## Supported sources
+
+- WireGuard (`wg show <iface> dump`)
+- AmneziaWG (`awg show <iface> dump`)
+- Xray / VLESS (`xray api statsquery --pattern user>>>` or JSON file)
+- TrustTunnel (JSON snapshot or JSONL event log)
+
+## Output formats
+
+- Structured JSON (`--format json`, `--output`, `schema_version = 1`)
+- Prometheus textfile (`--format prom`, `--textfile`)
+- Zabbix Low-Level Discovery (`--format lld`)

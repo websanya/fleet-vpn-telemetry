@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta id="meta-theme-color" name="theme-color" content="#f4ede0">
+  <title>fleet-vpn-telemetry · Единая телеметрия WireGuard, AmneziaWG, VLESS и TrustTunnel</title>
+  <meta name="description" content="Python 3.12+ сборщик без сторонних зависимостей для поклиентского учета WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel с разделением direct/relay, JSON, Zabbix LLD и Prometheus textfile.">
+  <link rel="canonical" href="https://websanya.github.io/fleet-vpn-telemetry/ru/">
+  <link rel="alternate" hreflang="en" href="https://websanya.github.io/fleet-vpn-telemetry/">
+  <link rel="alternate" hreflang="ru" href="https://websanya.github.io/fleet-vpn-telemetry/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://websanya.github.io/fleet-vpn-telemetry/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-48x48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fleet-vpn-telemetry">
+  <meta property="og:title" content="fleet-vpn-telemetry · Единая телеметрия WireGuard, AmneziaWG, VLESS и TrustTunnel">
+  <meta property="og:description" content="Python 3.12+ сборщик без сторонних зависимостей для поклиентского учета WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel с разделением direct/relay, JSON, Zabbix LLD и Prometheus textfile.">
+  <meta property="og:url" content="https://websanya.github.io/fleet-vpn-telemetry/ru/">
+  <meta property="og:image" content="https://websanya.github.io/fleet-vpn-telemetry/og-image-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fleet-vpn-telemetry · Единая телеметрия WireGuard, AmneziaWG, VLESS и TrustTunnel">
+  <meta name="twitter:description" content="Python 3.12+ сборщик без сторонних зависимостей для поклиентского учета WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel с разделением direct/relay, JSON, Zabbix LLD и Prometheus textfile.">
+  <meta name="twitter:image" content="https://websanya.github.io/fleet-vpn-telemetry/og-image-ru.png">
+  <script src="../theme-init.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "fleet-vpn-telemetry",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://websanya.github.io/fleet-vpn-telemetry/ru/",
+      "codeRepository": "https://github.com/websanya/fleet-vpn-telemetry",
+      "description": "Python 3.12+ сборщик без сторонних зависимостей для поклиентского учета WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel с разделением direct/relay, JSON, Zabbix LLD и Prometheus textfile.",
+      "author": {
+        "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
+      },
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117",
+      "name": "Alexander Goncharov",
+      "alternateName": "websanya",
+      "url": "https://websanya.ru",
+      "sameAs": [
+        "https://github.com/websanya",
+        "https://websanya.github.io/",
+        "https://t.me/websanya_echo"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "websanya OSS",
+          "item": "https://websanya.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "fleet-vpn-telemetry",
+          "item": "https://websanya.github.io/fleet-vpn-telemetry/ru/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что происходит, если один из VPN-демонов недоступен?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ошибка изолируется на уровне источника: для него пишется source_ok=0 и текст ошибки, а клиенты остальных исправных протоколов продолжают собираться штатно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Попадают ли публичные ключи WireGuard в Prometheus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Описанные пиры получают логическое имя из [sources.clients], а неизвестные хешируются в unknown-<sha256[:12]> или скрываются через include_unknown = false."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Зачем разделять path_kind на direct и relay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Когда один и тот же клиент подключается и напрямую, и через реле, отдельный лейбл позволяет сравнивать нагрузку и доступность обоих маршрутов на одном графике."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://websanya.github.io/fleet-vpn-telemetry/ru/">
+        <img class="brand-mark" src="../favicon.svg" alt="" width="28" height="28">
+        <span>fleet-vpn-telemetry</span>
+      </a>
+      <nav class="nav-controls" aria-label="Site navigation">
+        <a class="pill-link" href="https://websanya.github.io/">Все проекты</a>
+        <a class="pill-link" href="https://github.com/websanya/fleet-vpn-telemetry">GitHub</a>
+        <a class="pill-link" href="../index.html" hreflang="en">EN</a>
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          type="button"
+          data-label-system="Тема: авто"
+          data-label-light="Тема: светлая"
+          data-label-dark="Тема: темная"
+        >Тема: авто</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Python 3.12+ · Stdlib only · v0.1.0</p>
+      <h1>Единый учет клиентов VPN по четырем протоколам</h1>
+      <p class="lead">Собирает онлайн-статус, трафик rx/tx и активные сессии с WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel в одну схему. Разделяет прямой и релейный маршруты, прячет сырые ключи и пишет JSON, Zabbix LLD и Prometheus.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/websanya/fleet-vpn-telemetry">Открыть на GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/websanya/fleet-vpn-telemetry/releases">Релизы и SHA256</a>
+      </div>
+      <div class="meta-strip">
+        <span>4 VPN-протокола</span>
+        <span>JSON + Zabbix LLD + Prometheus</span>
+        <span>Анонимизация неизвестных пиров</span>
+        <span>Лицензия MIT</span>
+      </div>
+    </div>
+
+    <section aria-labelledby="sec-sources">
+      <h2 id="sec-sources">Поддерживаемые источники</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="status-tag">wireguard</span>
+          <h3>WireGuard</h3>
+          <p>Читает wg show &lt;iface&gt; dump, вычисляет онлайн по окну handshake и сопоставляет публичный ключ с логическим именем клиента.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">amneziawg</span>
+          <h3>AmneziaWG</h3>
+          <p>Тот же разбор dump для awg show &lt;iface&gt; dump с отдельным лейблом amneziawg и явной пометкой маршрута direct или relay.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">vless</span>
+          <h3>Xray / VLESS</h3>
+          <p>Опрашивает xray api statsquery --pattern user&gt;&gt;&gt; или читает JSON-файл статистики, нормализуя uplink в rx_bytes и downlink в tx_bytes.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">trusttunnel</span>
+          <h3>TrustTunnel</h3>
+          <p>Разбирает JSON-снимок или JSONL-лог событий, агрегируя счетчики трафика, время последней активности и число активных сессий.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-quick">
+      <h2 id="sec-quick">Быстрый старт</h2>
+      <div class="code-card">
+        <div class="code-head">
+          <span>Сбор JSON и Prometheus textfile в один проход</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-install"
+            data-copy-label="Копировать"
+            data-copied-label="Скопировано"
+          >Копировать</button>
+        </div>
+        <pre><code id="code-install">python3 -m venv /opt/fleet-vpn-telemetry/venv
+/opt/fleet-vpn-telemetry/venv/bin/pip install fleet_vpn_telemetry-0.1.0-py3-none-any.whl
+
+/opt/fleet-vpn-telemetry/venv/bin/fleet-vpn-telemetry \
+  --config /etc/fleet-vpn-telemetry/config.toml \
+  --format json \
+  --output /var/lib/fleet-vpn-telemetry/clients.json \
+  --textfile /var/lib/node_exporter/textfile_collector/vpn_telemetry.prom</code></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-head">
+          <span>/etc/fleet-vpn-telemetry/config.toml</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-cfg"
+            data-copy-label="Копировать"
+            data-copied-label="Скопировано"
+          >Копировать</button>
+        </div>
+        <pre><code id="code-cfg">timeout_seconds = 15
+metric_prefix = &quot;vpn_telemetry&quot;
+include_unknown = true
+
+[[sources]]
+protocol = &quot;amneziawg&quot;
+interface = &quot;awg0&quot;
+path_kind = &quot;relay&quot;
+online_window_seconds = 180
+
+[sources.clients]
+&quot;CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC=&quot; = &quot;site-east&quot;</code></pre>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-outputs">
+      <h2 id="sec-outputs">Форматы вывода</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Флаг</th>
+              <th>Куда идет</th>
+              <th>Что внутри</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--format json</code></td>
+              <td>stdout / --output (0640)</td>
+              <td>Полный отчет schema_version=1 со статусами источников и списком клиентов.</td>
+            </tr>
+            <tr>
+              <td><code>--textfile &lt;path&gt;</code></td>
+              <td>node_exporter (0644)</td>
+              <td>Метрики Prometheus: collector_ok, source_ok, client_online, rx/tx counter, last_seen.</td>
+            </tr>
+            <tr>
+              <td><code>--format lld</code></td>
+              <td>Zabbix LLD</td>
+              <td>JSON {&quot;data&quot;: [{&quot;{#CLIENT}&quot;, &quot;{#PROTOCOL}&quot;, &quot;{#INTERFACE}&quot;, &quot;{#PATH}&quot;}]}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-faq">
+      <h2 id="sec-faq">Частые вопросы</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Что происходит, если один из VPN-демонов недоступен?</summary>
+          <p>Ошибка изолируется на уровне источника: для него пишется source_ok=0 и текст ошибки, а клиенты остальных исправных протоколов продолжают собираться штатно.</p>
+        </details>
+        <details class="faq">
+          <summary>Попадают ли публичные ключи WireGuard в Prometheus?</summary>
+          <p>Нет. Описанные пиры получают логическое имя из [sources.clients], а неизвестные хешируются в unknown-&lt;sha256[:12]&gt; или скрываются через include_unknown = false.</p>
+        </details>
+        <details class="faq">
+          <summary>Зачем разделять path_kind на direct и relay?</summary>
+          <p>Когда один и тот же клиент подключается и напрямую, и через реле, отдельный лейбл позволяет сравнивать нагрузку и доступность обоих маршрутов на одном графике.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Автор: Александр Гончаров (websanya). Лицензия MIT.</span>
+      <div class="footer-links">
+          <a href="https://websanya.github.io/">Хаб проектов</a>
+          <a href="https://github.com/websanya/fleet-vpn-telemetry">GitHub</a>
+          <a href="https://websanya.github.io/fleet-vpn-telemetry/ru/index.md">Markdown</a>
+          <a href="https://websanya.github.io/fleet-vpn-telemetry/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js" defer></script>
+</body>
+</html>

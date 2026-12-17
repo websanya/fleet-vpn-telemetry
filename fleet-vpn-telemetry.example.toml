@@ -1,0 +1,50 @@
+# Example configuration for fleet-vpn-telemetry
+# Copy to /etc/fleet-vpn-telemetry/config.toml (chmod 0640).
+
+timeout_seconds = 15
+metric_prefix = "vpn_telemetry"
+include_unknown = true
+
+[[sources]]
+protocol = "wireguard"
+interface = "wg0"
+path_kind = "direct"
+binary = "wg"
+online_window_seconds = 180
+
+[sources.clients]
+"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" = "laptop-01"
+"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=" = "phone-01"
+
+[[sources]]
+protocol = "amneziawg"
+interface = "awg0"
+path_kind = "relay"
+binary = "awg"
+online_window_seconds = 180
+
+[sources.clients]
+"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC=" = "site-east"
+"DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD=" = "laptop-01"
+
+[[sources]]
+protocol = "vless"
+interface = "xray-main"
+path_kind = "relay"
+binary = "xray"
+api_server = "127.0.0.1:10085"
+
+[sources.clients]
+"laptop-01@example.invalid" = "laptop-01"
+"phone-01@example.invalid" = "phone-01"
+
+[[sources]]
+protocol = "trusttunnel"
+interface = "tt-relay"
+path_kind = "relay"
+stats_file = "/var/lib/trusttunnel/stats.json"
+online_window_seconds = 300
+
+[sources.clients]
+"alice" = "alice-phone"
+"bob" = "bob-laptop"

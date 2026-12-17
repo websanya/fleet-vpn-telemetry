@@ -1,0 +1,20 @@
+{
+  "name": "fleet-vpn-telemetry",
+  "short_name": "vpn-telemetry",
+  "start_url": "/fleet-vpn-telemetry/",
+  "display": "standalone",
+  "background_color": "#f4ede0",
+  "theme_color": "#141122",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

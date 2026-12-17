@@ -1,0 +1,10 @@
+[Unit]
+Description=Run fleet-vpn-telemetry collector every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+RandomizedDelaySec=5
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

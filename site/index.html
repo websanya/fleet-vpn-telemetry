@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta id="meta-theme-color" name="theme-color" content="#f4ede0">
+  <title>fleet-vpn-telemetry · Unified WireGuard, AmneziaWG, VLESS, and TrustTunnel telemetry</title>
+  <meta name="description" content="Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with direct/relay path labels, JSON, Zabbix LLD, and Prometheus textfile outputs.">
+  <link rel="canonical" href="https://websanya.github.io/fleet-vpn-telemetry/">
+  <link rel="alternate" hreflang="en" href="https://websanya.github.io/fleet-vpn-telemetry/">
+  <link rel="alternate" hreflang="ru" href="https://websanya.github.io/fleet-vpn-telemetry/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://websanya.github.io/fleet-vpn-telemetry/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48x48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fleet-vpn-telemetry">
+  <meta property="og:title" content="fleet-vpn-telemetry · Unified WireGuard, AmneziaWG, VLESS, and TrustTunnel telemetry">
+  <meta property="og:description" content="Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with direct/relay path labels, JSON, Zabbix LLD, and Prometheus textfile outputs.">
+  <meta property="og:url" content="https://websanya.github.io/fleet-vpn-telemetry/">
+  <meta property="og:image" content="https://websanya.github.io/fleet-vpn-telemetry/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fleet-vpn-telemetry · Unified WireGuard, AmneziaWG, VLESS, and TrustTunnel telemetry">
+  <meta name="twitter:description" content="Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with direct/relay path labels, JSON, Zabbix LLD, and Prometheus textfile outputs.">
+  <meta name="twitter:image" content="https://websanya.github.io/fleet-vpn-telemetry/og-image.png">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "fleet-vpn-telemetry",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://websanya.github.io/fleet-vpn-telemetry/",
+      "codeRepository": "https://github.com/websanya/fleet-vpn-telemetry",
+      "description": "Zero-dependency Python 3.12+ collector normalizing per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel with direct/relay path labels, JSON, Zabbix LLD, and Prometheus textfile outputs.",
+      "author": {
+        "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117",
+      "name": "Alexander Goncharov",
+      "alternateName": "websanya",
+      "url": "https://websanya.ru",
+      "sameAs": [
+        "https://github.com/websanya",
+        "https://websanya.github.io/",
+        "https://t.me/websanya_echo"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "websanya OSS",
+          "item": "https://websanya.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "fleet-vpn-telemetry",
+          "item": "https://websanya.github.io/fleet-vpn-telemetry/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What happens if one VPN daemon fails or times out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Failures are isolated per source. The failing source emits source_ok=0 with a sanitized error string, while healthy sources still write complete client telemetry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do raw WireGuard public keys appear in Prometheus labels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Mapped peers use canonical names from [sources.clients], and unmapped peers are hashed to unknown-<sha256[:12]> or omitted when include_unknown = false."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why track path_kind as direct vs relay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a client has both direct and relay profiles across protocols, a dedicated path label lets dashboards compare throughput and uptime side by side."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://websanya.github.io/fleet-vpn-telemetry/">
+        <img class="brand-mark" src="favicon.svg" alt="" width="28" height="28">
+        <span>fleet-vpn-telemetry</span>
+      </a>
+      <nav class="nav-controls" aria-label="Site navigation">
+        <a class="pill-link" href="https://websanya.github.io/">All projects</a>
+        <a class="pill-link" href="https://github.com/websanya/fleet-vpn-telemetry">GitHub</a>
+        <a class="pill-link" href="ru/" hreflang="ru">RU</a>
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          type="button"
+          data-label-system="Theme: auto"
+          data-label-light="Theme: light"
+          data-label-dark="Theme: dark"
+        >Theme: auto</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Python 3.12+ · Stdlib only · v0.1.0</p>
+      <h1>Unified per-client VPN telemetry across four protocols</h1>
+      <p class="lead">Collects online state, rx/tx byte counters, and active sessions from WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel into one normalized schema. Separates direct and relay paths, hashes unknown peers, and writes JSON, Zabbix LLD, and Prometheus.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/websanya/fleet-vpn-telemetry">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/websanya/fleet-vpn-telemetry/releases">Releases &amp; SHA256</a>
+      </div>
+      <div class="meta-strip">
+        <span>4 VPN protocols</span>
+        <span>JSON + Zabbix LLD + Prometheus</span>
+        <span>No raw keys in metrics</span>
+        <span>MIT License</span>
+      </div>
+    </div>
+
+    <section aria-labelledby="sec-sources">
+      <h2 id="sec-sources">Supported sources</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="status-tag">wireguard</span>
+          <h3>WireGuard</h3>
+          <p>Parses wg show &lt;iface&gt; dump, evaluates online status against online_window_seconds, and maps public keys to logical client names.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">amneziawg</span>
+          <h3>AmneziaWG</h3>
+          <p>Runs the same dump parser against awg show &lt;iface&gt; dump with a dedicated amneziawg protocol label and direct/relay path tagging.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">vless</span>
+          <h3>Xray / VLESS</h3>
+          <p>Queries xray api statsquery --pattern user&gt;&gt;&gt; or reads a JSON stats snapshot, normalizing uplink to rx_bytes and downlink to tx_bytes.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">trusttunnel</span>
+          <h3>TrustTunnel</h3>
+          <p>Reads JSON snapshots or JSONL event streams, aggregating per-client byte counters, latest activity timestamps, and active sessions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-quick">
+      <h2 id="sec-quick">Quick start</h2>
+      <div class="code-card">
+        <div class="code-head">
+          <span>Write JSON and Prometheus textfile in one pass</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-install"
+            data-copy-label="Copy"
+            data-copied-label="Copied"
+          >Copy</button>
+        </div>
+        <pre><code id="code-install">python3 -m venv /opt/fleet-vpn-telemetry/venv
+/opt/fleet-vpn-telemetry/venv/bin/pip install fleet_vpn_telemetry-0.1.0-py3-none-any.whl
+
+/opt/fleet-vpn-telemetry/venv/bin/fleet-vpn-telemetry \
+  --config /etc/fleet-vpn-telemetry/config.toml \
+  --format json \
+  --output /var/lib/fleet-vpn-telemetry/clients.json \
+  --textfile /var/lib/node_exporter/textfile_collector/vpn_telemetry.prom</code></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-head">
+          <span>/etc/fleet-vpn-telemetry/config.toml</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-cfg"
+            data-copy-label="Copy"
+            data-copied-label="Copied"
+          >Copy</button>
+        </div>
+        <pre><code id="code-cfg">timeout_seconds = 15
+metric_prefix = &quot;vpn_telemetry&quot;
+include_unknown = true
+
+[[sources]]
+protocol = &quot;amneziawg&quot;
+interface = &quot;awg0&quot;
+path_kind = &quot;relay&quot;
+online_window_seconds = 180
+
+[sources.clients]
+&quot;CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC=&quot; = &quot;site-east&quot;</code></pre>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-outputs">
+      <h2 id="sec-outputs">Output formats</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Flag</th>
+              <th>Consumer</th>
+              <th>Payload</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--format json</code></td>
+              <td>stdout / --output (0640)</td>
+              <td>Full schema_version=1 report with per-source status and normalized client list.</td>
+            </tr>
+            <tr>
+              <td><code>--textfile &lt;path&gt;</code></td>
+              <td>node_exporter (0644)</td>
+              <td>Prometheus metrics: collector_ok, source_ok, client_online, rx/tx counters, last_seen.</td>
+            </tr>
+            <tr>
+              <td><code>--format lld</code></td>
+              <td>Zabbix LLD</td>
+              <td>JSON {&quot;data&quot;: [{&quot;{#CLIENT}&quot;, &quot;{#PROTOCOL}&quot;, &quot;{#INTERFACE}&quot;, &quot;{#PATH}&quot;}]}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-faq">
+      <h2 id="sec-faq">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>What happens if one VPN daemon fails or times out?</summary>
+          <p>Failures are isolated per source. The failing source emits source_ok=0 with a sanitized error string, while healthy sources still write complete client telemetry.</p>
+        </details>
+        <details class="faq">
+          <summary>Do raw WireGuard public keys appear in Prometheus labels?</summary>
+          <p>No. Mapped peers use canonical names from [sources.clients], and unmapped peers are hashed to unknown-&lt;sha256[:12]&gt; or omitted when include_unknown = false.</p>
+        </details>
+        <details class="faq">
+          <summary>Why track path_kind as direct vs relay?</summary>
+          <p>When a client has both direct and relay profiles across protocols, a dedicated path label lets dashboards compare throughput and uptime side by side.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Built by Alexander Goncharov (websanya). MIT License.</span>
+      <div class="footer-links">
+          <a href="https://websanya.github.io/">Project hub</a>
+          <a href="https://github.com/websanya/fleet-vpn-telemetry">GitHub</a>
+          <a href="https://websanya.github.io/fleet-vpn-telemetry/index.md">Markdown</a>
+          <a href="https://websanya.github.io/fleet-vpn-telemetry/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
