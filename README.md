@@ -2,6 +2,11 @@
 
 [Русская версия](README.ru.md) | [Project page](https://websanya.github.io/fleet-vpn-telemetry/) | [Telemetry contract (SPEC.md)](SPEC.md)
 
+[![CI](https://github.com/websanya/fleet-vpn-telemetry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/websanya/fleet-vpn-telemetry/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/websanya/fleet-vpn-telemetry)](https://github.com/websanya/fleet-vpn-telemetry/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Python: 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](pyproject.toml)
+
 A zero-dependency Python 3.12+ collector that normalizes per-client VPN telemetry across WireGuard, AmneziaWG, Xray/VLESS, and TrustTunnel into a single schema.
 
 Multi-protocol gateways usually end up with four incompatible scripts: `wg show` tables, Xray gRPC queries, ad-hoc log parsers, and raw public keys leaking into monitoring labels. `fleet-vpn-telemetry` maps every peer to a logical client name, splits `direct` and `relay` paths, isolates per-source failures, and writes JSON, Zabbix LLD, and Prometheus textfile metrics in one pass.
@@ -84,6 +89,10 @@ Exit codes:
 ## Systemd integration
 
 Hardened service and 1-minute timer templates live in [`systemd/fleet-vpn-telemetry.service`](systemd/fleet-vpn-telemetry.service) and [`systemd/fleet-vpn-telemetry.timer`](systemd/fleet-vpn-telemetry.timer). The unit grants only `CAP_NET_ADMIN` when querying `wg`/`awg` as an unprivileged user and locks down filesystem writes with `ProtectSystem=strict`.
+
+---
+
+[Support fleet-vpn-telemetry on Boosty](https://boosty.to/websanya)
 
 ## License
 

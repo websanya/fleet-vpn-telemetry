@@ -2,6 +2,11 @@
 
 [English version](README.md) | [Страница проекта](https://websanya.github.io/fleet-vpn-telemetry/ru/) | [Контракт телеметрии (SPEC.md)](SPEC.md)
 
+[![CI](https://github.com/websanya/fleet-vpn-telemetry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/websanya/fleet-vpn-telemetry/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/websanya/fleet-vpn-telemetry)](https://github.com/websanya/fleet-vpn-telemetry/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Python: 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](pyproject.toml)
+
 Python 3.12+ сборщик без сторонних зависимостей, который приводит поклиентскую телеметрию WireGuard, AmneziaWG, Xray/VLESS и TrustTunnel к единой схеме.
 
 На шлюзах с несколькими VPN-протоколами обычно живет зоопарк из несовместимых скриптов: разбор `wg show`, запросы к gRPC Xray, парсеры логов и сырые публичные ключи в лейблах мониторинга. `fleet-vpn-telemetry` переводит каждого пира в логическое имя клиента, разделяет прямой трафик (`direct`) и релейный (`relay`), изолирует сбои отдельных источников и в один проход пишет JSON, Zabbix LLD и файл метрик Prometheus.
@@ -84,6 +89,10 @@ fleet-vpn-telemetry --config /etc/fleet-vpn-telemetry/config.toml --format lld
 ## Интеграция с systemd
 
 Готовые юниты лежат в [`systemd/fleet-vpn-telemetry.service`](systemd/fleet-vpn-telemetry.service) и [`systemd/fleet-vpn-telemetry.timer`](systemd/fleet-vpn-telemetry.timer). Юнит запускается от непривилегированного пользователя с `CAP_NET_ADMIN` (для `wg`/`awg`) и `ProtectSystem=strict`.
+
+---
+
+[Поддержать разработку fleet-vpn-telemetry на Boosty](https://boosty.to/websanya)
 
 ## Лицензия
 
